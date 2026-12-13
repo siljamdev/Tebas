@@ -152,7 +152,7 @@ partial class FileUnit{
 	}
 	
 	/// <summary>
-	/// Returns lines of text of a file in the PATHNAME path
+	/// Returns lines of text of a file in the PATHNAME path. Returns a table with length -1 if any error occurred
 	/// </summary>
 	[TableScriptFunction]
 	public Table fileReadLines(string path){
@@ -364,6 +364,72 @@ partial class FileUnit{
 		}catch(Exception e){
 			report(e);
 			return null;
+		}
+	}
+	
+	/// <summary>
+	/// Get the creation time in [yy, MM, dd, hh, mm, ss] format of a file in the PATHNAME path. Returns a table with length -1 if any error occurred
+	/// </summary>
+	[TableScriptFunction]
+	public Table fileCreationTime(string path){
+		if(!checkPath(path)){
+			return new Table(-1);
+		}
+		
+		if(!File.Exists(getFinalPath(path))){
+			return new Table(-1);
+		}
+		
+		try{
+			DateTime creation = File.GetCreationTime(getFinalPath(path));
+			return new Table(creation.Year.ToString(), creation.Month.ToString(), creation.Day.ToString(), creation.Hour.ToString(), creation.Minute.ToString(), creation.Second.ToString());
+		}catch(Exception e){
+			report(e);
+			return new Table(-1);
+		}
+	}
+	
+	/// <summary>
+	/// Get the last write time in [yy, MM, dd, hh, mm, ss] format of a file in the PATHNAME path. Returns a table with length -1 if any error occurred
+	/// </summary>
+	[TableScriptFunction]
+	public Table fileLastWriteTime(string path){
+		if(!checkPath(path)){
+			return new Table(-1);
+		}
+		
+		if(!File.Exists(getFinalPath(path))){
+			return new Table(-1);
+		}
+		
+		try{
+			DateTime lastWrite = File.GetLastWriteTime(getFinalPath(path));
+			return new Table(lastWrite.Year.ToString(), lastWrite.Month.ToString(), lastWrite.Day.ToString(), lastWrite.Hour.ToString(), lastWrite.Minute.ToString(), lastWrite.Second.ToString());
+		}catch(Exception e){
+			report(e);
+			return new Table(-1);
+		}
+	}
+	
+	/// <summary>
+	/// Get the last access time in [yy, MM, dd, hh, mm, ss] format of a file in the PATHNAME path. Returns a table with length -1 if any error occurred
+	/// </summary>
+	[TableScriptFunction]
+	public Table fileLastAccessTime(string path){
+		if(!checkPath(path)){
+			return new Table(-1);
+		}
+		
+		if(!File.Exists(getFinalPath(path))){
+			return new Table(-1);
+		}
+		
+		try{
+			DateTime lastA = File.GetLastAccessTime(getFinalPath(path));
+			return new Table(lastA.Year.ToString(), lastA.Month.ToString(), lastA.Day.ToString(), lastA.Hour.ToString(), lastA.Minute.ToString(), lastA.Second.ToString());
+		}catch(Exception e){
+			report(e);
+			return new Table(-1);
 		}
 	}
 	

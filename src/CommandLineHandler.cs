@@ -226,6 +226,33 @@ static class CommandLineHandler{
 			return 0;
 		}).hideHelp();
 		
+		root.chain("info").setAction(args => {
+			Project p = Tebas.getLocal();
+			if(p == null){
+				return 21;
+			}
+			p.info();
+			return 0;
+		}).setDescription("Get info on the local project");
+		
+		root.chain("init").setArgs("template").setAction(args => {
+			Template t = Template.get(args[0]);
+			if(t == null){
+				Tebas.report("The template '" + args[0] + "' is not installed");
+				return 22;
+			}
+			return Project.create(Directory.GetCurrentDirectory(), t) ? 0 : 26;
+		}).setDescription("Initialize a new project in the current directory");
+		
+		root.chain("cleanup").setAction(args => {
+			Project p = Tebas.getLocal();
+			if(p == null){
+				return 21;
+			}
+			p.cleanupInstance();
+			return 0;
+		}).setDescription("Cleanup local project");
+		
 		root.chain("projects").setAction(args => {
 			Project.list();
 			return 0;
@@ -299,6 +326,17 @@ static class CommandLineHandler{
 			t.resetPermissions();
 			return 0;
 		}).setDescription("Reset all permissions for a template");
+		
+		root.chain("template").chain("cleanup").setArgs("name").setAction(args => {
+			Template t = Template.get(args[0]);
+			if(t == null){
+				Tebas.report("The template '" + args[0] + "' is not installed");
+				return 22;
+			}
+			Template.cleanup();
+			t.cleanupInstance();
+			return 0;
+		}).setDescription("Cleanup a template");
 		
 		root.chain("template").chain("build").setArgs("directory").setOptionalArgs("outputDirectory").setAction(args => {
 			if(args.Length == 1){
@@ -394,6 +432,17 @@ static class CommandLineHandler{
 			return 0;
 		}).setDescription("Reset all permissions for a plugin");
 		
+		root.chain("plugin").chain("cleanup").setArgs("name").setAction(args => {
+			Plugin t = Plugin.get(args[0]);
+			if(t == null){
+				Tebas.report("The plugin '" + args[0] + "' is not installed");
+				return 22;
+			}
+			Plugin.cleanup();
+			t.cleanupInstance();
+			return 0;
+		}).setDescription("Cleanup a plugin");
+		
 		root.chain("plugin").chain("build").setArgs("directory").setOptionalArgs("outputDirectory").setAction(args => {
 			if(args.Length == 1){
 				return Plugin.build(args[0], args[0]) ? 0 : 25;
@@ -438,24 +487,6 @@ static class CommandLineHandler{
 		}).setDescription("Run a plugin script locally");
 		#endregion
 		
-		root.chain("init").setArgs("template").setAction(args => {
-			Template t = Template.get(args[0]);
-			if(t == null){
-				Tebas.report("The template '" + args[0] + "' is not installed");
-				return 22;
-			}
-			return Project.create(Directory.GetCurrentDirectory(), t) ? 0 : 26;
-		}).setDescription("Initialize a new project in the current directory");
-		
-		root.chain("info").setAction(args => {
-			Project p = Tebas.getLocal();
-			if(p == null){
-				return 21;
-			}
-			p.info();
-			return 0;
-		}).setDescription("Get info on the local project");
-		
 		#region config
 		root.chain("config").setArgs("key", "value").setAction(args => {
 			return Tebas.setConfig(args[0], args[1]) ? 0 : 24;
@@ -471,20 +502,28 @@ static class CommandLineHandler{
 			return 0;
 		}).setDescription("See current config values");
 		
+		root.chain("config").chain("get").setArgs("key").setAction(args => {
+			return Tebas.getConfig(args[0]) ? 0 : 24;
+		}).setDescription("Get current config value");
+		
 		root.chain("config").chain("reset").setAction(args => {
 			Tebas.resetConfig();
 			return 0;
 		}).setDescription("Reset the config");
 		#endregion
 		
-		root.chain("update").setAction(args => {
-			return Tebas.update() ? 0 : 50;
-		}).setDescription("Attempt to update Tebas");
-		
-		root.chain("cleanup").setAction(args => {
+		root.chain("cleanup-all").setAction(args => {
 			Tebas.cleanupAll();
 			return 0;
-		}).setDescription("Cleanup everything");
+		}).setDescription("Cleanup all projects, templates and plugins");
+		
+		root.chain("update").setAction(args => {
+			return Tebas.update() ? 0 : 50;
+		}).setDescription("Attempt to update to latest version from GitHub");
+		
+		root.chain("update").chain("check").setAction(args => {
+			return Tebas.updateCheck() ? 0 : 50;
+		}).setDescription("Check for updates from GitHub");
 		
 		return root;
 	}

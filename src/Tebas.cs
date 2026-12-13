@@ -100,6 +100,17 @@ static class Tebas{
 		}
 	}
 	
+	public static bool getConfig(string key){
+		if(configurableOptions.Any(o => o.key == key)){
+			output(key + ": " + config.GetValue(key));
+			return true;
+		}else{
+			report("Unknown config key");
+			hint("Do 'config list' to see the full list");
+			return false;
+		}
+	}
+	
 	public static bool setConfig(string key, string value){
 		if(configurableOptions.Any(o => o.key == key)){
 			Type t = config.GetValueType(key);
@@ -114,7 +125,7 @@ static class Tebas{
 					return false;
 				}
 			}else{
-				report("Unknown option type");
+				report("Invalid option type. Internal error");
 				return false;
 			}
 			
@@ -301,6 +312,26 @@ static class Tebas{
 			report(e.ToString());
 			return null;
 		}
+	}
+	
+	public static bool updateCheck(){
+		string ver = fetchLatestVersion();
+		if(ver == null){
+			report("Impossible to fetch latest version");
+			return false;
+		}
+		
+		int c = compareVersion(ver);
+		if(c == 0){
+			output("Up to date");
+			return true;
+		}else if(c == -1){
+			output("Your are ahead! Please, check for time travellers");
+			return true;
+		}
+		
+		output("New version found: " + ver);
+		return true;
 	}
 	
 	//Returns false if something goes wrong

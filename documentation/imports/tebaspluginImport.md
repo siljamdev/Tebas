@@ -146,7 +146,7 @@ Takes 1 argument: table path as string. Returns table as string. Reads whole tex
 ```
 export function tebasplugin::fileReadLines(path);
 ```
-Takes 1 argument: table path as string. Returns table as table. Returns lines of text of a file in the plugin path
+Takes 1 argument: table path as string. Returns table as table. Returns lines of text of a file in the plugin path. Returns a table with length -1 if any error occurred
 
 ```
 export function tebasplugin::fileWrite(path, content);
@@ -187,6 +187,21 @@ Takes 2 arguments: table path as string table copyPath as string. Returns table 
 export function tebasplugin::fileSize(path);
 ```
 Takes 1 argument: table path as string. Returns table as string. Get the size in bytes as a stdnum num of a file in the plugin path. Returns an empty string if any error occurred
+
+```
+export function tebasplugin::fileCreationTime(path);
+```
+Takes 1 argument: table path as string. Returns table as table. Get the creation time in [yy, MM, dd, hh, mm, ss] format of a file in the plugin path. Returns a table with length -1 if any error occurred
+
+```
+export function tebasplugin::fileLastWriteTime(path);
+```
+Takes 1 argument: table path as string. Returns table as table. Get the last write time in [yy, MM, dd, hh, mm, ss] format of a file in the plugin path. Returns a table with length -1 if any error occurred
+
+```
+export function tebasplugin::fileCreationTime(path);
+```
+Takes 1 argument: table path as string. Returns table as table. Get the last access time in [yy, MM, dd, hh, mm, ss] format of a file in the plugin path. Returns a table with length -1 if any error occurred
 
 ```
 export function tebasplugin::folderExists(path);

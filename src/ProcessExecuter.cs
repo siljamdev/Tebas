@@ -315,6 +315,7 @@ partial class ProcessExecuter{
 			
 			// Wait for the process to exit
 			process.WaitForExit();
+			
 			return StdList.Build(new Table(o), new Table(e), new Table(process.ExitCode.ToString()));
 		}catch(Exception e){
 			report(e);

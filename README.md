@@ -26,6 +26,10 @@ Install plugins directly from the [Official Tebas Registry](https://github.com/s
 You can install Tebas for Windows, Linux and MacOS with the portable executables from the [releases](https://github.com/siljamdev/Tebas/releases/latest).  
 Once you have it installed, you can update it using `tebas update`.  
 
+## Building
+Funnily enough, Tebas is built using Tebas itself and the [dotnet template](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/dotnet).  
+You can also build it with the usual dotnet commands.  
+
 ## License
 This software is licensed under the [MIT License](./LICENSE).
 

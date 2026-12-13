@@ -27,6 +27,7 @@ class Template{
 		cached.Add(new Template());
 	}
 	
+	//Delete folders without templates in them
 	public static void cleanup(){
 		string[] directories = Directory.GetDirectories(directory);
 		
