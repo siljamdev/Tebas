@@ -13,7 +13,7 @@ Also, be aware that for example on init, if the user already has files there, th
 
 ## Arguments
 It is preferred for scripts/globals to have CLI arguments than interactive prompts. This makes it possible to automate many tasks.  
-Also, argument length enforcing is encouraged. If `args` has an incorrect length, the scriot should display an error to the user(using `tebas::error`) and then `exit;`.  
+Also, argument length enforcing is encouraged. If `args` has an incorrect length, the script should display an error to the user(using `tebas::error`) and then `exit;`.  
 
 ## Script names
 Keep script/global names **short** and **descriptive**. If two words are necessary, a *verb-noun* name is preferred, such as: `set-remote` or `list-tags`.  
@@ -27,9 +27,9 @@ If your template/plugin needs some data, like the path to an executable, try get
 |`paths.<name>`|Path to an executable. For example, `paths.git` or `paths.browser`|
 
 ## Help global
-Templates and plugins should have a `help` global script. The [tbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbtem) and [tbplg](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbplg) templates automatically add it to the globals folder on init.  
+Templates and plugins should have a `help` global script. The [tbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbtem), [maketbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/maketbtem) and [tbplg](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbplg) templates automatically add it to the globals folder on init.  
 This global will explain all other available scripts and globals, what they do, and how to use them.  
-Also, it will explain how the template/plugin works and what it does.  
+Also, it will explain how the template/plugin works and what it does, and potential compatibilities.  
 
 ## Config global
 If some configuration needs to occur at the template/plugin level, templates should have a `tconfig` global script (called like this because config would be blocked by `tebas config` command) and plugins should have a `config` global script.  
@@ -39,10 +39,12 @@ It should take either 1 or 2 arguments: `<key> <value>`:
 |list||Display a list of valid keys and what they do|
 |see||Display the current config values|
 |key|value|Set the config|
+|*optional* get|key|Display a specific config value|
+|*optional* reset||Reset the whole config|
 
 For keys that represent booleans, accept as value true, t, false and f.  
-The [tbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbtem) template has a script (`add-tconfig`) that adds a tconfig global ready to be used.  
-The [tbplg](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbplg) template has a script (`add-config`) that adds a config global ready to be used.  
+The [tbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbtem) and [maketbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/maketbtem) templates have a script (`add-tconfig`) that adds a `tconfig` global ready to be used.  
+The [tbplg](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/tbplg) template has a script (`add-config`) that adds a `config` global ready to be used.  
 
 ## Compatibility with default plugins
 When designing a template, keep in mind compatibility with plugins in the [Official Tebas Registry](https://github.com/siljamdev/Tebas-Registry).  
@@ -70,3 +72,10 @@ Scripts to implement:
 - `build [file]`: Script that builds the project/file
 
 Additionally, ff your template or plugin supports a runnable/debuggable/buildable file, add it using `set-runnable`, `set-debuggable` or `set-buildable` globals.  
+
+### [make](https://github.com/siljamdev/Tebas-Registry/tree/main/plugins/make) plugin
+Properties to implement:
+- `make.defaultMakefile`: Table with **lines** to add to the initial `Makefile` file on plugin script `init`. Default is empty
+
+If the template is based on this plugin, call `make init` on project `init`. Also, use the scripts the `make` plugin provides.  
+The [maketbtem](https://github.com/siljamdev/Tebas-Registry/tree/main/templates/maketbtem) template makes it easy to do all of this and more.  

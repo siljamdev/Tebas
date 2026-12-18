@@ -119,7 +119,7 @@ partial class TebasProjectImportGenerator{
 	}
 	
 	/// <summary>
-	/// Get all script names
+	/// Run a template script. Returns true if the operation was successful
 	/// </summary>
 	[TableScriptFunction]
 	public bool runScript(string script, Table args){
@@ -127,7 +127,7 @@ partial class TebasProjectImportGenerator{
 	}
 	
 	/// <summary>
-	/// Get all script names
+	/// Run a plugin script or global. Returns true if the operation was successful
 	/// </summary>
 	[TableScriptFunction]
 	public bool runPluginScriptOrGlobal(string plugin, string script, Table args){
@@ -139,7 +139,7 @@ partial class TebasProjectImportGenerator{
 	}
 	
 	/// <summary>
-	/// Run a template script. Returns true if the operation was successful
+	/// Run a plugin script. Returns true if the operation was successful
 	/// </summary>
 	[TableScriptFunction]
 	public bool runPluginScript(string plugin, string script, Table args){

@@ -199,7 +199,7 @@ export function tebastemplate::fileLastWriteTime(path);
 Takes 1 argument: table path as string. Returns table as table. Get the last write time in [yy, MM, dd, hh, mm, ss] format of a file in the template path. Returns a table with length -1 if any error occurred
 
 ```
-export function tebastemplate::fileCreationTime(path);
+export function tebastemplate::fileLastAccessTime(path);
 ```
 Takes 1 argument: table path as string. Returns table as table. Get the last access time in [yy, MM, dd, hh, mm, ss] format of a file in the template path. Returns a table with length -1 if any error occurred
 

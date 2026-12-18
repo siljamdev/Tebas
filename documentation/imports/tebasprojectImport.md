@@ -51,17 +51,17 @@ Takes 2 arguments: table script as string table args as table. Returns table as 
 ```
 export function tebasproject::runScript(script, args);
 ```
-Takes 2 arguments: table script as string table args as table. Returns table as bool. Get all script names
+Takes 2 arguments: table script as string table args as table. Returns table as bool. Run a template script. Returns true if the operation was successful
 
 ```
 export function tebasproject::runPluginScriptOrGlobal(plugin, script, args);
 ```
-Takes 3 arguments: table plugin as string table script as string table args as table. Returns table as bool. Get all script names
+Takes 3 arguments: table plugin as string table script as string table args as table. Returns table as bool. Run a plugin script or global. Returns true if the operation was successful
 
 ```
 export function tebasproject::runPluginScript(plugin, script, args);
 ```
-Takes 3 arguments: table plugin as string table script as string table args as table. Returns table as bool. Run a template script. Returns true if the operation was successful
+Takes 3 arguments: table plugin as string table script as string table args as table. Returns table as bool. Run a plugin script. Returns true if the operation was successful
 
 ```
 export function tebasproject::getProperty(key);
@@ -106,6 +106,16 @@ Takes 2 arguments: table sourceDirectory as string table outDirectory as string.
 export function tebasproject::pluginBuild(sourceDirectory, outDirectory);
 ```
 Takes 2 arguments: table sourceDirectory as string table outDirectory as string. Returns table as bool. Build a plugin from source in a directory in the project path. Returns true if the operation was successful
+
+```
+export function tebasproject::templateInstallLocal(path);
+```
+Takes 1 argument: table path as string. Returns table as bool. Install a template from a file in the project path
+
+```
+export function tebasproject::pluginInstallLocal(path);
+```
+Takes 1 argument: table path as string. Returns table as bool. Install a plugin from a file in the project path
 
 ### Process functions
 All processes are run in the project directory, the one `tebasproject::getPath()` gives. The `directory` argument is appended to that path.  
@@ -211,7 +221,7 @@ export function tebasproject::fileLastWriteTime(path);
 Takes 1 argument: table path as string. Returns table as table. Get the last write time in [yy, MM, dd, hh, mm, ss] format of a file in the project path. Returns a table with length -1 if any error occurred
 
 ```
-export function tebasproject::fileCreationTime(path);
+export function tebasproject::fileLastAccessTime(path);
 ```
 Takes 1 argument: table path as string. Returns table as table. Get the last access time in [yy, MM, dd, hh, mm, ss] format of a file in the project path. Returns a table with length -1 if any error occurred
 
@@ -249,13 +259,3 @@ Takes 2 arguments: table path as string table pattern as string. Returns table a
 export function tebasproject::folderListFolders(path);
 ```
 Takes 1 argument: table path as string. Returns table as table. Get all subfolder paths in a folder in the project path. Returns a table with length -1 if any error occurred
-
-```
-export function tebasproject::templateInstallLocal(path);
-```
-Takes 1 argument: table path as string. Returns table as bool. Install a template from a file in the project path
-
-```
-export function tebasproject::pluginInstallLocal(path);
-```
-Takes 1 argument: table path as string. Returns table as bool. Install a plugin from a file in the project path
